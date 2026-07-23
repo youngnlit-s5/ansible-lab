@@ -1,0 +1,31 @@
+---
+# Shared variables for the whole stand.
+
+# --- Docker ---
+docker_users:
+  - "{{ ansible_user }}"
+
+# --- Reverse proxy ---
+proxy_http_port: 80
+proxy_https_port: 443
+proxy_sites:
+  - name: status
+    server_name: status.lab.local
+    upstream: "http://127.0.0.1:3001"
+  - name: registry
+    server_name: registry.lab.local
+    upstream: "http://127.0.0.1:5000"
+
+# --- Registry ---
+registry_port: 5000
+registry_data_dir: /opt/registry/data
+registry_user: labuser
+# vault this in a real setup: ansible-vault encrypt_string ...
+registry_password: change-me
+
+# --- Backup ---
+backup_dir: /opt/backups
+backup_retention_days: 7
+backup_paths:
+  - /opt/registry/data
+  - /var/lib/uptime-kuma

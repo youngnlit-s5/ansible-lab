@@ -1,0 +1,15 @@
+---
+# Provision the full service stack on every docker host.
+# Order matters: docker engine first, then the services on top of it.
+
+- name: Provision Docker service hosts
+  hosts: docker_hosts
+  roles:
+    - role: docker
+      tags: [docker]
+    - role: reverse_proxy
+      tags: [proxy]
+    - role: registry
+      tags: [registry]
+    - role: backup
+      tags: [backup]

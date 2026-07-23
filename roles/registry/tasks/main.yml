@@ -1,0 +1,46 @@
+---
+- name: Ensure registry data dir exists
+  ansible.builtin.file:
+    path: "{{ registry_data_dir }}"
+    state: directory
+    mode: "0750"
+
+- name: Ensure auth dir exists
+  ansible.builtin.file:
+    path: /opt/registry/auth
+    state: directory
+    mode: "0750"
+
+- name: Generate htpasswd for the registry
+  community.general.htpasswd:
+    path: /opt/registry/auth/htpasswd
+    name: "{{ registry_user }}"
+    password: "{{ registry_password }}"
+    crypt_scheme: bcrypt
+    mode: "0640"
+
+- name: Run private registry container
+  community.docker.docker_container:
+    name: registry
+    image: registry:2
+    restart_policy: unless-stopped
+    ports:
+      - "127.0.0.1:{{ registry_port }}:5000"
+    env:
+      REGISTRY_AUTH: htpasswd
+      REGISTRY_AUTH_HTPASSWD_REALM: "Registry Realm"
+      REGISTRY_AUTH_HTPASSWD_PATH: /auth/htpasswd
+      REGISTRY_STORAGE_DELETE_ENABLED: "true"
+    volumes:
+      - "{{ registry_data_dir }}:/var/lib/registry"
+      - "/opt/registry/auth:/auth:ro"
+
+- name: Run Uptime Kuma container
+  community.docker.docker_container:
+    name: uptime-kuma
+    image: louislam/uptime-kuma:1
+    restart_policy: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - "/var/lib/uptime-kuma:/app/data"

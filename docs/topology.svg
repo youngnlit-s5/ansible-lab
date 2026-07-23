@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="760" height="380" fill="#f7f9fc"/>
+  <text x="380" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1F3864">ansible-lab — control node provisions two Docker hosts</text>
+
+  <!-- control node -->
+  <rect x="60" y="150" width="170" height="90" rx="8" fill="#e8f0fe" stroke="#1F3864" stroke-width="2"/>
+  <text x="145" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#1F3864">Control node</text>
+  <text x="145" y="202" text-anchor="middle" font-size="11" fill="#444">ansible-playbook</text>
+  <text x="145" y="218" text-anchor="middle" font-size="11" fill="#444">site.yml (SSH)</text>
+
+  <!-- node1 -->
+  <rect x="440" y="70" width="260" height="110" rx="8" fill="#ffffff" stroke="#2496ED" stroke-width="2"/>
+  <text x="570" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#2496ED">node1 · Docker host</text>
+  <rect x="456" y="104" width="110" height="30" rx="5" fill="#f0f6ff" stroke="#2496ED"/>
+  <text x="511" y="124" text-anchor="middle" font-size="10" fill="#333">nginx proxy</text>
+  <rect x="574" y="104" width="110" height="30" rx="5" fill="#f0f6ff" stroke="#2496ED"/>
+  <text x="629" y="124" text-anchor="middle" font-size="10" fill="#333">registry:2</text>
+  <rect x="456" y="140" width="110" height="30" rx="5" fill="#f0f6ff" stroke="#2496ED"/>
+  <text x="511" y="160" text-anchor="middle" font-size="10" fill="#333">uptime-kuma</text>
+  <rect x="574" y="140" width="110" height="30" rx="5" fill="#fff8e1" stroke="#E57000"/>
+  <text x="629" y="160" text-anchor="middle" font-size="10" fill="#333">cron backup</text>
+
+  <!-- node2 -->
+  <rect x="440" y="210" width="260" height="110" rx="8" fill="#ffffff" stroke="#2496ED" stroke-width="2"/>
+  <text x="570" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#2496ED">node2 · Docker host</text>
+  <rect x="456" y="244" width="110" height="30" rx="5" fill="#f0f6ff" stroke="#2496ED"/>
+  <text x="511" y="264" text-anchor="middle" font-size="10" fill="#333">nginx proxy</text>
+  <rect x="574" y="244" width="110" height="30" rx="5" fill="#f0f6ff" stroke="#2496ED"/>
+  <text x="629" y="264" text-anchor="middle" font-size="10" fill="#333">registry:2</text>
+  <rect x="456" y="280" width="110" height="30" rx="5" fill="#f0f6ff" stroke="#2496ED"/>
+  <text x="511" y="300" text-anchor="middle" font-size="10" fill="#333">uptime-kuma</text>
+  <rect x="574" y="280" width="110" height="30" rx="5" fill="#fff8e1" stroke="#E57000"/>
+  <text x="629" y="300" text-anchor="middle" font-size="10" fill="#333">cron backup</text>
+
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1F3864"/></marker>
+  </defs>
+  <line x1="230" y1="180" x2="438" y2="125" stroke="#1F3864" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="230" y1="210" x2="438" y2="265" stroke="#1F3864" stroke-width="2" marker-end="url(#a)"/>
+  <text x="315" y="150" font-size="10" fill="#777">roles: docker → reverse_proxy → registry → backup</text>
+</svg>
